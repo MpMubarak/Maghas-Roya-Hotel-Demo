@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maghas Royal Hotel • Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <main class="screen">
+    <section class="login" id="login">
+      <div class="card">
+        <div class="logo"></div>
+        <h1>Maghas Admin</h1>
+        <p class="muted">Secure access for hotel staff</p>
+        <form id="login-form" class="form">
+          <label>Email
+            <input class="input" type="email" name="email" placeholder="admin@maghasroyal.com" required>
+          </label>
+          <label>Password
+            <input class="input" type="password" name="password" placeholder="••••••••" required>
+          </label>
+          <button class="btn gold wide" type="submit">Sign in</button>
+          <a class="btn outline wide" href="index.html">Back to Website</a>
+        </form>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <header class="top">
+        <div class="brand">
+          <div class="logo small"></div>
+          <strong>Maghas Royal • Admin</strong>
+        </div>
+        <nav class="nav">
+          <button class="tab active" data-tab="Overview">Overview</button>
+          <button class="tab" data-tab="Reservations">Reservations</button>
+          <button class="tab" data-tab="Payments">Payments</button>
+          <button class="tab" data-tab="Rooms">Rooms</button>
+          <a class="btn outline" href="index.html">Public Site</a>
+        </nav>
+      </header>
+
+      <div class="wrap">
+        <div class="kpi">
+          <div class="tile"><span>Total Bookings</span><strong id="k-book">0</strong></div>
+          <div class="tile"><span>Checked‑in</span><strong id="k-in">0</strong></div>
+          <div class="tile"><span>Revenue (Paid)</span><strong id="k-rev">GHS 0</strong></div>
+          <div class="tile"><span>Occupancy</span><strong id="k-occ">0%</strong></div>
+        </div>
+
+        <div class="panel">
+          <div class="tabs">
+            <div class="tabview" id="tab-Overview">
+              <h2>Today at a glance</h2>
+              <ul class="bullets">
+                <li>Revenue collected: <b id="rep-rev">GHS 0</b></li>
+                <li>Current occupancy: <b id="rep-occ">0%</b></li>
+                <li>Total bookings: <b id="rep-book">0</b></li>
+                <li>Checked‑in guests: <b id="rep-in">0</b></li>
+              </ul>
+              <h3>Top rooms by revenue</h3>
+              <div id="bars" class="bars"></div>
+            </div>
+
+            <div class="tabview" id="tab-Reservations" hidden>
+              <div class="tablewrap">
+                <table>
+                  <thead>
+                    <tr><th>ID</th><th>Guest</th><th>Room</th><th>Dates</th><th>Nights</th><th>Total</th><th>Status</th><th>Paid</th><th>Actions</th></tr>
+                  </thead>
+                  <tbody id="resv-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tabview" id="tab-Payments" hidden>
+              <div class="tablewrap">
+                <table>
+                  <thead><tr><th>Reservation</th><th>Guest</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="pay-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tabview" id="tab-Rooms" hidden>
+              <div class="grid-2">
+                <form id="room-form" class="form card pad">
+                  <h3>Add / Edit Room</h3>
+                  <label>Room Name
+                    <input class="input" name="name" placeholder="Executive Suite">
+                  </label>
+                  <label>Price (GHS / night)
+                    <input class="input" name="price" type="number" min="0" step="1" placeholder="1200">
+                  </label>
+                  <label class="full">Features
+                    <input class="input" name="features" placeholder="King bed, Balcony, Breakfast">
+                  </label>
+                  <button class="btn gold" type="submit">Save Room</button>
+                </form>
+                <div class="card pad">
+                  <h3>Rooms</h3>
+                  <ul id="room-list" class="rooms"></ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
